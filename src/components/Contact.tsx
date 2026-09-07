@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Check } from 'lucide-react';
-import { BUDGET_OPTIONS, TIME_OPTIONS, goToThankYou, sendLead, todayIso } from '../leads';
+import { BUDGET_OPTIONS, PROPERTY_TYPES, TIME_OPTIONS, goToThankYou, sendLead, todayIso } from '../leads';
 
 const packageItems = [
     'Wet kitchen cabinets',
@@ -262,7 +262,7 @@ const Contact = () => {
                             >
                                 <label className="block text-xs font-bold text-secondary/60 uppercase tracking-widest ml-1">Interested Property</label>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" id="interest-group">
-                                    {['Single-Storey Terrace', 'Double-Storey Terrace', 'Single-Storey Cluster', '1.5-Storey Semi-D', 'Bungalow'].map((type) => (
+                                    {PROPERTY_TYPES.map((type) => (
                                         <label key={type} className="flex items-center space-x-3 p-3 rounded-lg border border-secondary/20 bg-cream/50 cursor-pointer hover:bg-white transition-all">
                                             <input
                                                 type="radio"

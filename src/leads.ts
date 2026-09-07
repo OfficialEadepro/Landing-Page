@@ -15,18 +15,17 @@ export const DEFAULT_WHATSAPP_MESSAGE = "Hi, I saw your landing page on Google a
 
 export const PROPERTY_TYPES = [
     'Single-Storey Terrace',
-    'Double-Storey Terrace',
-    'Single-Storey Cluster',
+    'Double-Storey Terrace (Corner Lot)',
     '1.5-Storey Semi-D',
-    'Bungalow',
+    'Luxury Single-Storey Semi-D / Bungalow',
 ];
 
 // Brackets follow the "Est. Installment From" prices shown in the Gallery section.
 // The cheapest unit starts at RM 1,588 / month, so there is no bracket below RM 1,600.
 export const BUDGET_OPTIONS = [
-    'RM 1,600 - RM 2,100 / month',
-    'RM 2,100 - RM 2,600 / month',
-    'RM 2,600 - RM 3,500 / month',
+    'RM 1,600 - RM 2,500 / month',
+    'RM 2,500 - RM 3,000 / month',
+    'RM 3,000 - RM 3,500 / month',
     'Above RM 3,500 / month',
 ];
 
