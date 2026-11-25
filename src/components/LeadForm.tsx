@@ -75,10 +75,10 @@ const LeadForm = () => {
         >
             <div className="text-center mb-1">
                 <p className="font-display font-bold text-secondary text-lg leading-tight">
-                    Get Your Free Brochure &amp; Make Appointment
+                    Exclusive Semi-Furnished Package
                 </p>
                 <p className="text-secondary/60 text-xs mt-1">
-                    Leave your details — our sales team will reach out shortly.
+                    Register now for the free brochure &amp; a private viewing.
                 </p>
             </div>
 

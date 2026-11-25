@@ -3,22 +3,32 @@ import type { Variants } from 'framer-motion';
 
 const features = [
     {
-        id: 1,
-        tag: 'Feature #1 — Energy',
-        headline: 'Solar-Powered & EV-Ready',
-        body: 'Pre-installed Solar PV Panels act as a roof shield, naturally lowering the temperature of your home while slashing your electricity bills. Paired with EV Isolators, your home becomes a high-value asset built for the future.',
+        tag: 'Energy',
+        headline: 'Solar-Powered Home',
+        body: 'Pre-installed Solar PV Panels act as a roof shield, naturally lowering the temperature of your home while slashing your electricity bills — every single month.',
         stat: 'Cut your electricity bills',
         image: '/images/Solar Panels.JPG',
         bgColor: 'bg-orange-50',
         accentColor: 'text-orange-600',
         borderColor: 'border-orange-200',
         statBg: 'bg-orange-100',
-        emoji: '⚡',
-        flip: false,
+        emoji: '☀️',
     },
     {
-        id: 2,
-        tag: 'Feature #2 — Lifestyle',
+        tag: 'Future-Ready',
+        headline: 'EV-Ready Home',
+        body: 'Every home comes with an EV Isolator, ready for your own electric-car charger. Charge overnight at your porch instead of hunting for a public charger — a home built for the next 30 years, not the last.',
+        stat: 'EV isolator included',
+        image: '/images/Single Storey Header.webp',
+        imagePosition: 'object-[12%_center]',
+        bgColor: 'bg-emerald-50',
+        accentColor: 'text-emerald-700',
+        borderColor: 'border-emerald-200',
+        statBg: 'bg-emerald-100',
+        emoji: '🔌',
+    },
+    {
+        tag: 'Lifestyle',
         headline: '4.5-Acres Versatile Park',
         body: 'Outside, we replaced hot, dangerous asphalt with a massive 4.5-Acres Versatile Park. Your children finally have a safe, shaded, and vibrant environment to run, breathe, and play — right outside your front door.',
         stat: '4.5 acres versatile park',
@@ -28,13 +38,23 @@ const features = [
         borderColor: 'border-green-200',
         statBg: 'bg-green-100',
         emoji: '🌳',
-        flip: true,
     },
     {
-        id: 3,
-        tag: 'Feature #3 — Security',
+        tag: 'Green Township',
+        headline: 'GreenRE-Certified Green Township',
+        body: 'Klemeru is master-planned as a true green township — high-performance design that keeps your home cooler, your bills lower, and your property value protected. A "live-work-play" community where home, shops and parks are always connected.',
+        stat: 'GreenRE certified',
+        image: '/images/Greentownship.jpg',
+        bgColor: 'bg-lime-50',
+        accentColor: 'text-lime-700',
+        borderColor: 'border-lime-200',
+        statBg: 'bg-lime-100',
+        emoji: '🍃',
+    },
+    {
+        tag: 'Security',
         headline: 'Exclusive Guarded Community',
-        body: 'Privacy and safety without the cage. Professional security for total peace of mind, ensuring your family\'s protection in a serene, well-managed environment. You choose who enters your world.',
+        body: 'Privacy and safety without the cage. Professional security for total peace of mind, ensuring your family’s protection in a serene, well-managed environment. You choose who enters your world.',
         stat: 'professional security',
         image: '/images/Guarded.jpg',
         bgColor: 'bg-blue-50',
@@ -42,7 +62,6 @@ const features = [
         borderColor: 'border-blue-200',
         statBg: 'bg-blue-100',
         emoji: '🛡️',
-        flip: false,
     },
 ];
 
@@ -98,21 +117,21 @@ const Features = () => {
 
                 {/* Stacked Features */}
                 <div className="flex flex-col gap-12 md:gap-20">
-                    {features.map((feature) => (
+                    {features.map((feature, index) => (
                         <motion.div
-                            key={feature.id}
+                            key={feature.headline}
                             variants={sectionVariants}
                             initial="hidden"
                             whileInView="visible"
                             viewport={{ once: true, margin: '-80px' }}
-                            className={`flex flex-col ${feature.flip ? 'md:flex-row-reverse' : 'md:flex-row'} items-center gap-8 md:gap-16`}
+                            className={`flex flex-col ${index % 2 ? 'md:flex-row-reverse' : 'md:flex-row'} items-center gap-8 md:gap-16`}
                         >
                             {/* Visual Panel */}
                             <div className="w-full md:w-5/12 flex-shrink-0">
                                 <div className={`relative rounded-3xl ${feature.bgColor} border ${feature.borderColor} overflow-hidden flex flex-col items-center justify-center aspect-square md:aspect-[4/3] text-center shadow-sm`}>
                                     {feature.image ? (
                                         <>
-                                            <img src={feature.image} alt={feature.headline} className="w-full h-full object-cover" />
+                                            <img src={feature.image} alt={feature.headline} className={`w-full h-full object-cover ${feature.imagePosition ?? ''}`} />
                                             {/* Overlay Badge */}
                                             <div className="absolute bottom-4 left-4 right-4 flex justify-center">
                                                 <motion.div
@@ -147,7 +166,7 @@ const Features = () => {
                             {/* Text Panel */}
                             <div className="w-full md:w-7/12 flex flex-col justify-center">
                                 <span className={`text-xs font-bold uppercase tracking-widest ${feature.accentColor} mb-3 block`}>
-                                    {feature.tag}
+                                    Feature #{index + 1} — {feature.tag}
                                 </span>
                                 <h3 className="text-2xl md:text-3xl font-display font-bold text-secondary mb-5 leading-tight">
                                     {feature.headline}

@@ -1,56 +1,143 @@
-import { BedDouble, Bath, Ruler } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { BedDouble, Bath, Ruler, LayoutGrid, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 
-// Unit types shown on the landing page. Keep the names in step with PROPERTY_TYPES in leads.ts,
-// so a visitor picks the same wording in the enquiry form that they read on the card.
+type FloorPlan = { src: string; label: string };
+
+const plan = (file: string, label = '') => ({ src: `/images/Floor Plans/${file}`, label });
+
+// Unit types on the landing page. Only cards with show: true appear — keep it to 3 at most.
+// Keep the names in step with PROPERTY_TYPES in leads.ts.
 const properties = [
     {
         name: 'Single-Storey Terrace',
         tagline: '"The Smart Starter."',
         image: '/images/Single Storey.webp',
+        lot: "22' x 70'",
         beds: '4 Beds',
         baths: '2 Baths',
-        land: '1,540',
         price: 'RM 1,588',
         badge: 'Most Popular',
         note: 'The most-taken unit in Klemeru.',
-    },
-    {
-        name: '1.5-Storey Semi-D',
-        tagline: '"The Family Flagship."',
-        image: '/images/Semi D 1.5 Storey.jpg',
-        beds: '5 Beds',
-        baths: '3 Baths',
-        land: '3,154',
-        price: 'RM 2,918',
-        badge: 'Best Value',
-        note: 'Semi-D living, below terrace pricing.',
+        floorPlans: [plan('single-storey-terrace.webp')],
+        show: true,
     },
     {
         name: 'Double-Storey Terrace',
         tagline: '"For Growing Families."',
         image: '/images/Double Storey.webp',
-        beds: '4 Beds',
-        baths: '4 Baths',
-        land: '3,046',
-        price: 'RM 3,088++',
-        badge: null,
-        note: 'Corner lots only — intermediate lots fully sold.',
-    },
-    {
-        name: 'Luxury Single-Storey Semi-D / Bungalow',
-        tagline: '"The Luxury Legacy."',
-        image: '/images/Luxury Semi D Bungalow.jpg',
+        lot: "22' x 75'",
         beds: '4 Beds',
         baths: '3 Baths',
-        land: '5,543 - 6,588',
+        price: 'RM 2,118',
+        badge: 'Last Unit',
+        note: 'Only 1 unit left.',
+        floorPlans: [plan('double-storey-terrace-ground.webp', 'Ground Floor'), plan('double-storey-terrace-first.webp', 'First Floor')],
+        show: true,
+    },
+    {
+        name: 'Luxury Single-Storey Semi-D',
+        tagline: '"The Luxury Legacy."',
+        image: '/images/Luxury Semi D Bungalow.jpg',
+        lot: "45' x 70'",
+        beds: '4 Beds',
+        baths: '3 Baths',
         price: 'RM 3,318++',
         badge: null,
-        note: 'The largest lots in Klemeru.',
+        note: 'Semi-D living, all on one level.',
+        floorPlans: [plan('single-storey-semi-d.webp')],
+        show: true,
     },
-];
+    {
+        name: '1.5-Storey Semi-D',
+        tagline: '"The Family Flagship."',
+        image: '/images/Semi D 1.5 Storey.jpg',
+        lot: "45' x 70'",
+        beds: '5 Beds',
+        baths: '3 Baths',
+        price: 'RM 2,918',
+        badge: 'Last Unit',
+        note: 'Only 1 unit left.',
+        floorPlans: [] as FloorPlan[],
+        show: false,
+    },
+].filter((property) => property.show);
+
+type Property = (typeof properties)[number];
+
+const FloorPlanModal = ({ property, onClose }: { property: Property; onClose: () => void }) => {
+    useEffect(() => {
+        const onKey = (event: KeyboardEvent) => event.key === 'Escape' && onClose();
+        document.addEventListener('keydown', onKey);
+        document.body.style.overflow = 'hidden';
+        return () => {
+            document.removeEventListener('keydown', onKey);
+            document.body.style.overflow = '';
+        };
+    }, [onClose]);
+
+    return (
+        <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] bg-secondary/80 backdrop-blur-sm flex items-center justify-center p-4"
+            onClick={onClose}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${property.name} floor plan`}
+        >
+            <motion.div
+                initial={{ scale: 0.95, y: 20 }}
+                animate={{ scale: 1, y: 0 }}
+                exit={{ scale: 0.95, y: 20 }}
+                className="relative bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[92vh] overflow-y-auto p-5 sm:p-6"
+                onClick={(event) => event.stopPropagation()}
+            >
+                <button
+                    type="button"
+                    onClick={onClose}
+                    aria-label="Close"
+                    className="absolute top-3 right-3 w-9 h-9 rounded-full bg-cream hover:bg-secondary/10 flex items-center justify-center text-secondary transition-colors"
+                >
+                    <X className="w-5 h-5" />
+                </button>
+                <h3 className="text-xl font-display font-bold text-secondary pr-10">{property.name}</h3>
+                <p className="text-xs text-secondary/60 font-bold uppercase tracking-wider mt-1">
+                    {property.beds} · {property.baths} · {property.lot}
+                </p>
+                <div className="flex justify-center gap-4 mt-5">
+                    {property.floorPlans.map((floorPlan) => (
+                        <figure key={floorPlan.src} className="flex flex-col items-center min-w-0">
+                            <img
+                                src={floorPlan.src}
+                                alt={`${property.name} ${floorPlan.label || 'floor plan'}`}
+                                className="max-h-[62vh] w-auto max-w-full object-contain"
+                            />
+                            {floorPlan.label && (
+                                <figcaption className="text-xs font-bold uppercase tracking-widest text-secondary/60 mt-2">{floorPlan.label}</figcaption>
+                            )}
+                        </figure>
+                    ))}
+                </div>
+                <p className="text-center text-[0.65rem] text-secondary/40 mt-4">Artist's impression.</p>
+                <div className="text-center mt-4">
+                    <a
+                        href="#contact"
+                        onClick={onClose}
+                        className="inline-block bg-primary hover:bg-[#c4a059] text-white font-bold py-3 px-8 rounded-full shadow-lg uppercase tracking-widest text-xs transition-colors"
+                    >
+                        Book a Viewing
+                    </a>
+                </div>
+            </motion.div>
+        </motion.div>
+    );
+};
 
 const Gallery = () => {
+    const [openPlan, setOpenPlan] = useState<Property | null>(null);
+
     const containerVariants = {
         hidden: { opacity: 0 },
         visible: {
@@ -105,7 +192,7 @@ const Gallery = () => {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, margin: "-50px" }}
-                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+                    className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto"
                 >
                     {properties.map((property) => (
                         <motion.div
@@ -113,7 +200,7 @@ const Gallery = () => {
                             variants={itemVariants}
                             className="bg-white rounded-xl overflow-hidden shadow-sm border border-secondary/5 group hover:shadow-lg transition-shadow flex flex-col"
                         >
-                            <div className="relative h-52 sm:h-32 overflow-hidden">
+                            <div className="relative h-52 md:h-44 overflow-hidden">
                                 <img alt={property.name} loading="lazy" className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out" src={property.image} />
                                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500"></div>
                                 {property.badge && (
@@ -123,17 +210,26 @@ const Gallery = () => {
                                 )}
                             </div>
                             <div className="p-4 flex flex-col flex-1">
-                                <h3 className="text-base font-display font-bold text-secondary leading-snug min-h-[2.75rem]">{property.name}</h3>
+                                <h3 className="text-lg font-display font-bold text-secondary leading-snug">{property.name}</h3>
                                 <p className="text-primary italic font-medium text-sm mb-2">{property.tagline}</p>
-                                <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-[0.65rem] text-secondary/60 font-bold uppercase tracking-wider border-t border-secondary/10 pt-2.5 min-h-[3rem]">
+                                <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-[0.65rem] text-secondary/60 font-bold uppercase tracking-wider border-t border-secondary/10 pt-2.5 pb-2.5">
                                     <span className="flex items-center"><BedDouble className="text-primary w-3.5 h-3.5 mr-1.5" /> {property.beds}</span>
                                     <span className="flex items-center"><Bath className="text-primary w-3.5 h-3.5 mr-1.5" /> {property.baths}</span>
-                                    <span className="flex items-center"><Ruler className="text-primary w-3.5 h-3.5 mr-1.5" /> {property.land} sqft</span>
+                                    {property.lot && <span className="flex items-center"><Ruler className="text-primary w-3.5 h-3.5 mr-1.5" /> {property.lot}</span>}
                                 </div>
                                 <div className="mt-auto pt-2.5 border-t border-secondary/10">
                                     <p className="text-[0.6rem] text-secondary/50 uppercase tracking-widest font-bold mb-0.5">Est. Installment From</p>
                                     <p className="text-primary font-display font-bold text-lg">{property.price} <span className="text-xs text-secondary/50 font-normal font-body">/month</span></p>
                                     <p className="text-[0.7rem] text-secondary/50 italic mt-1 leading-snug min-h-[1.75rem]">{property.note}</p>
+                                    {property.floorPlans.length > 0 && (
+                                        <button
+                                            type="button"
+                                            onClick={() => setOpenPlan(property)}
+                                            className="mt-3 w-full flex items-center justify-center gap-2 border border-primary/40 text-primary hover:bg-primary hover:text-white font-bold py-2 rounded-lg uppercase tracking-widest text-[0.65rem] transition-colors"
+                                        >
+                                            <LayoutGrid className="w-3.5 h-3.5" /> View Floor Plan
+                                        </button>
+                                    )}
                                 </div>
                             </div>
                         </motion.div>
@@ -156,6 +252,10 @@ const Gallery = () => {
                     </a>
                 </motion.div>
             </div>
+
+            <AnimatePresence>
+                {openPlan && <FloorPlanModal property={openPlan} onClose={() => setOpenPlan(null)} />}
+            </AnimatePresence>
         </section>
     );
 };

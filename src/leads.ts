@@ -16,9 +16,8 @@ export const DEFAULT_WHATSAPP_MESSAGE = "Hi, I saw your landing page on Google a
 
 export const PROPERTY_TYPES = [
     'Single-Storey Terrace',
-    'Double-Storey Terrace (Corner Lot)',
-    '1.5-Storey Semi-D',
-    'Luxury Single-Storey Semi-D / Bungalow',
+    'Double-Storey Terrace',
+    'Luxury Single-Storey Semi-D',
 ];
 
 // Brackets follow the "Est. Installment From" prices shown in the Gallery section.

@@ -28,10 +28,18 @@ const Hero = () => {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, delay: 0.4 }}
-                        className="text-primary mb-6 font-display font-bold text-xl md:text-3xl drop-shadow-lg"
+                        className="text-primary mb-3 font-display font-bold text-xl md:text-3xl drop-shadow-lg"
                     >
                         Upcoming New Township
                     </motion.h2>
+                    <motion.p
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8, delay: 0.5 }}
+                        className="inline-block bg-white/15 backdrop-blur-sm border border-white/30 rounded-full px-5 py-2 mb-6 text-white text-sm md:text-base font-semibold drop-shadow-lg"
+                    >
+                        Own a new home from <span className="text-primary font-display font-bold text-lg md:text-xl">RM 1,588</span>/month
+                    </motion.p>
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
