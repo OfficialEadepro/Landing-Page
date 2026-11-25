@@ -14,6 +14,7 @@
 //                       who landed here by mistake simply leaves, and is never counted.
 
 import './index.css';
+import { getCampaign } from './campaign';
 import { takePendingWhatsAppUrl } from './leads';
 
 declare global {
@@ -50,6 +51,8 @@ const confirmConversion = (confirmedBy: 'form_submit' | 'click') => {
         event: 'conversion_confirmed',
         lead_source: source,
         confirmed_by: confirmedBy,
+        // Which ad brought them in — read these as Data Layer Variables in GTM.
+        ...getCampaign(),
     });
 
     window.fbq?.('track', 'Lead');

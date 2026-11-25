@@ -1,6 +1,7 @@
 // Lead capture: where enquiries are sent, and what happens right after someone submits.
 // Phone / WhatsApp numbers live in siteConfig.ts — this file only decides what we do with them.
 
+import { getCampaign } from './campaign';
 import { WHATSAPP_NUMBER } from './siteConfig';
 
 // Google Apps Script web app that writes each lead to the Google Sheet and emails the sales team.
@@ -46,14 +47,17 @@ export type Lead = {
     monthlyBudget: string;
     preferredDate?: string;
     preferredTime?: string;
+    // Which part of the page the lead came from — written to column K of the Google Sheet.
+    source: string;
 };
 
 export const whatsAppUrl = (message: string) =>
     `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
 export const sendLead = async (lead: Lead) => {
+    // The campaign tags ride along automatically, so no form has to remember to pass them.
     const formData = new FormData();
-    for (const [field, value] of Object.entries(lead)) {
+    for (const [field, value] of Object.entries({ ...lead, ...getCampaign() })) {
         if (value) formData.append(field, value);
     }
 
