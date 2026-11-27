@@ -5,7 +5,7 @@ const packageItems = [
     'Wet kitchen cabinets',
     'Dry kitchen cabinets',
     'Master bedroom built-in wardrobe',
-    'Secondary bedroom built-in wardrobe',
+    'Third bedroom built-in wardrobe',
 ];
 
 const SemiFurnished = () => {
@@ -17,10 +17,11 @@ const SemiFurnished = () => {
                     whileInView={{ scale: 1 }}
                     transition={{ duration: 1.5, ease: "easeOut" }}
                     viewport={{ once: true }}
-                    src="/images/Furniture.webp"
-                    alt="Furniture Package"
+                    src="/images/Klemeru 5/interior-living.webp"
+                    alt="Klemeru 5 Semi-D living room with high ceiling"
                     className="w-full h-full object-cover object-center block"
                 />
+                <div className="absolute inset-0 bg-gradient-to-l from-black/60 via-black/20 to-transparent" />
 
                 <div className="absolute inset-0 flex items-center md:items-start justify-end p-2 sm:p-4 md:pt-16 md:px-24">
                     <motion.div
@@ -61,6 +62,9 @@ const SemiFurnished = () => {
                             transition={{ duration: 0.8, delay: 0.4 }}
                             className="h-1 bg-primary mx-auto mt-6 rounded-full"
                         />
+                        <p className="text-secondary/70 mt-6 max-w-2xl mx-auto leading-relaxed">
+                            Built-in wardrobes and cabinets come with your home, so you settle in sooner and spend less on renovation. To complete the look, add the optional top-up furniture package.
+                        </p>
                     </motion.div>
 
                     {/* Package Items */}
@@ -90,8 +94,8 @@ const SemiFurnished = () => {
                         {/* Row 1: master bedroom full width */}
                         <div className="rounded-2xl overflow-hidden">
                             <img
-                                src="/images/Furniture/4.jpeg"
-                                alt="Master Bedroom"
+                                src="/images/Klemeru 5/interior-master-bedroom.webp"
+                                alt="Master bedroom with built-in dressing table"
                                 className="w-full h-auto block"
                             />
                         </div>
@@ -99,39 +103,39 @@ const SemiFurnished = () => {
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div className="rounded-2xl overflow-hidden">
                                 <img
-                                    src="/images/Furniture/1.jpeg"
-                                    alt="Dining Area"
+                                    src="/images/Klemeru 5/interior-dining.webp"
+                                    alt="Dining area and dry kitchen"
                                     className="w-full h-auto block"
                                 />
                             </div>
                             <div className="rounded-2xl overflow-hidden">
                                 <img
-                                    src="/images/Furniture/2.jpeg"
-                                    alt="Dry Kitchen"
+                                    src="/images/Klemeru 5/interior-dry-kitchen.webp"
+                                    alt="Dry kitchen cabinets"
                                     className="w-full h-auto block"
                                 />
                             </div>
                         </div>
-                        {/* Row 3: kitchen + secondary bedroom */}
+                        {/* Row 3: wet kitchen + bedroom 3 */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div className="rounded-2xl overflow-hidden">
                                 <img
-                                    src="/images/Furniture/3.jpeg"
-                                    alt="Kitchen"
+                                    src="/images/Klemeru 5/interior-wet-kitchen.webp"
+                                    alt="Wet kitchen cabinets"
                                     className="w-full h-auto block"
                                 />
                             </div>
                             <div className="rounded-2xl overflow-hidden">
                                 <img
-                                    src="/images/Furniture/5.jpeg"
-                                    alt="Secondary Bedroom"
+                                    src="/images/Klemeru 5/interior-bedroom-3.webp"
+                                    alt="Third bedroom with built-in wardrobe"
                                     className="w-full h-auto block"
                                 />
                             </div>
                         </div>
                     </motion.div>
 
-                    <p className="text-center text-xs text-secondary/40 mt-6">*Semi-furnished package subject to terms and conditions. Images are for illustration purposes only.</p>
+                    <p className="text-center text-xs text-secondary/40 mt-6">*Semi-furnished package subject to terms and conditions. Interiors shown: Klemeru 5 Single-Storey Cluster Semi-D. Artist's impression.</p>
                 </div>
             </section>
 

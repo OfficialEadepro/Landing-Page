@@ -8,11 +8,13 @@ const Hero = () => {
                 initial={{ scale: 1.1 }}
                 animate={{ scale: 1 }}
                 transition={{ duration: 1.5, ease: "easeOut" }}
-                src="/images/Single Storey Header.webp"
-                alt="Klemeru Single-Storey Terrace"
+                src="/images/Klemeru 5/hero-semi-d.webp"
+                alt="Klemeru 5 Single-Storey Cluster Semi-D with rooftop solar panels"
                 className="absolute inset-0 w-full h-full object-cover object-[center_top] md:object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-secondary/90 via-secondary/50 to-secondary/20"></div>
+            <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-secondary/70 to-transparent"></div>
+            <p className="absolute bottom-2 left-3 z-10 text-[0.6rem] text-white/60">Artist's impression.</p>
 
             <div className="relative min-h-[100vh] flex flex-col justify-end items-center px-4 sm:px-6 pt-36 pb-10 md:pt-40 md:pb-16">
                 <div className="w-full max-w-2xl text-center">
@@ -30,7 +32,7 @@ const Hero = () => {
                         transition={{ duration: 0.8, delay: 0.4 }}
                         className="text-primary mb-3 font-display font-bold text-xl md:text-3xl drop-shadow-lg"
                     >
-                        Upcoming New Township
+                        Klemeru 5 · Now Launching
                     </motion.h2>
                     <motion.p
                         initial={{ opacity: 0, y: 20 }}

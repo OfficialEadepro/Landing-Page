@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Gallery from './components/Gallery';
+import SmartHome from './components/SmartHome';
 import SemiFurnished from './components/SemiFurnished';
 import LocationMap from './components/LocationMap';
 import PainPoints from './components/PainPoints';
@@ -20,6 +21,7 @@ function App() {
       <Navbar />
       <Hero />
       <Gallery />
+      <SmartHome />
       <SemiFurnished />
       <LocationMap />
       <PainPoints />
