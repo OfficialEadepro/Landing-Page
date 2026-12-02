@@ -55,7 +55,7 @@ const LeadForm = () => {
             source: 'Hero Form',
         };
 
-        await sendLead(lead);
+        const agent = await sendLead(lead);
 
         goToThankYou('hero_lead_form', [
             "Hi, I saw your landing page on Google and I'd like the Klemeru brochure and to book an appointment.",
@@ -65,7 +65,7 @@ const LeadForm = () => {
             `Budget: ${lead.monthlyBudget}`,
             `Preferred Date: ${lead.preferredDate}`,
             `Preferred Time: ${lead.preferredTime}`,
-        ].join('\n'));
+        ].join('\n'), agent);
     };
 
     return (

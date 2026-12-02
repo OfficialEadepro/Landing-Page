@@ -1,6 +1,10 @@
 // Change the phone / WhatsApp numbers here — the whole site updates from this file.
 
-// Main WhatsApp number (Book Appointment form + floating button). Digits only, no "+".
+// WhatsApp leads take turns between the agents listed in the "Agents" tab of the rotation Google Sheet.
+// Paste that sheet's Apps Script web app URL here. Leave empty to send everyone to WHATSAPP_NUMBER.
+export const ROTATION_ENDPOINT = '';
+
+// Used when the rotation is off or does not answer in time. Digits only, no "+".
 export const WHATSAPP_NUMBER = '60165500271';
 
 // Footer phone list. display = shown on page, number = dialled on tap (keep the "+").

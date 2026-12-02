@@ -15,7 +15,7 @@
 
 import './index.css';
 import { getCampaign } from './campaign';
-import { takePendingWhatsAppUrl } from './leads';
+import { DEFAULT_WHATSAPP_MESSAGE, nextAgent, takePendingWhatsAppUrl, whatsAppUrl } from './leads';
 
 declare global {
     interface Window {
@@ -31,14 +31,19 @@ const AUTO_FORWARD_MS = 2000;
 // Small grace period so the analytics request leaves the browser before we navigate away.
 const HANDOFF_MS = 250;
 
-const whatsappUrl = takePendingWhatsAppUrl();
+const pendingUrl = takePendingWhatsAppUrl();
 const source = new URLSearchParams(window.location.search).get('src') ?? 'direct';
 const cameFromForm = FORM_SOURCES.includes(source);
+
+// Form leads already got their agent on submit. Everyone else takes a turn only when they
+// tap Continue, so visitors who leave without chatting do not use up an agent's turn.
+const resolveWhatsAppUrl = async () =>
+    pendingUrl ?? whatsAppUrl(DEFAULT_WHATSAPP_MESSAGE, cameFromForm ? undefined : await nextAgent(source));
 
 const continueLink = document.getElementById('continue') as HTMLAnchorElement;
 const status = document.getElementById('status') as HTMLElement;
 
-continueLink.href = whatsappUrl;
+continueLink.href = pendingUrl ?? whatsAppUrl(DEFAULT_WHATSAPP_MESSAGE);
 
 let confirmed = false;
 
@@ -58,11 +63,18 @@ const confirmConversion = (confirmedBy: 'form_submit' | 'click') => {
     window.fbq?.('track', 'Lead');
 };
 
-const openWhatsApp = () => {
+let opening = false;
+
+const openWhatsApp = async () => {
+    if (opening) return;
+    opening = true;
     status.textContent = 'Opening WhatsApp…';
-    window.setTimeout(() => {
-        window.location.href = whatsappUrl;
-    }, HANDOFF_MS);
+    status.classList.remove('hidden');
+    const [url] = await Promise.all([
+        resolveWhatsAppUrl(),
+        new Promise((resolve) => window.setTimeout(resolve, HANDOFF_MS)),
+    ]);
+    window.location.href = url;
 };
 
 continueLink.addEventListener('click', (event) => {
@@ -79,6 +91,7 @@ if (cameFromForm) {
     const progress = document.getElementById('progress') as HTMLElement;
 
     autoRedirect.classList.remove('hidden');
+    status.classList.remove('hidden');
     progress.style.transition = `width ${AUTO_FORWARD_MS}ms linear`;
     requestAnimationFrame(() => {
         progress.style.width = '100%';

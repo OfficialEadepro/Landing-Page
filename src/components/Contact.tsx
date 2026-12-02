@@ -41,7 +41,7 @@ const Contact = () => {
 
         setIsSubmitting(true);
 
-        await sendLead({
+        const agent = await sendLead({
             fullName: name,
             phoneNumber: phone,
             property: interest,
@@ -51,7 +51,7 @@ const Contact = () => {
             source: 'Book Appointment Form',
         });
 
-        goToThankYou('appointment_form', `Hi, I saw your landing page on Google and I would like to book an appointment.\nName: ${name}\nPhone: ${phone}\nInterest: ${interest}\nBudget: ${budget}\nDate: ${date}\nTime: ${time}`);
+        goToThankYou('appointment_form', `Hi, I saw your landing page on Google and I would like to book an appointment.\nName: ${name}\nPhone: ${phone}\nInterest: ${interest}\nBudget: ${budget}\nDate: ${date}\nTime: ${time}`, agent);
     };
 
     return (

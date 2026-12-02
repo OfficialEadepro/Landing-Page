@@ -2,7 +2,7 @@
 // Phone / WhatsApp numbers live in siteConfig.ts — this file only decides what we do with them.
 
 import { getCampaign } from './campaign';
-import { WHATSAPP_NUMBER } from './siteConfig';
+import { ROTATION_ENDPOINT, WHATSAPP_NUMBER } from './siteConfig';
 
 // Google Apps Script web app that writes each lead to the Google Sheet and emails the sales team.
 const LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyJFQWHxq4_mBzG2gb89-wDJHfRR7nqM22yCh6XsJyX34MFXCBIC0NFTJ89JRuF6DKz4g/exec';
@@ -50,13 +50,31 @@ export type Lead = {
     source: string;
 };
 
-export const whatsAppUrl = (message: string) =>
-    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+export const whatsAppUrl = (message: string, agent = WHATSAPP_NUMBER) =>
+    `https://wa.me/${agent}?text=${encodeURIComponent(message)}`;
 
+// Asks the rotation sheet whose turn it is. Falls back to the main number so no lead is ever stuck.
+export const nextAgent = async (source: string) => {
+    if (!ROTATION_ENDPOINT) return WHATSAPP_NUMBER;
+    try {
+        const response = await fetch(`${ROTATION_ENDPOINT}?source=${encodeURIComponent(source)}`, {
+            signal: AbortSignal.timeout(4000),
+        });
+        const { agent } = await response.json();
+        if (agent) return String(agent);
+    } catch (error) {
+        console.error('Agent rotation failed:', error);
+    }
+    return WHATSAPP_NUMBER;
+};
+
+// Returns the agent this lead was given, so the visitor is sent to the same person.
 export const sendLead = async (lead: Lead) => {
+    const agent = await nextAgent(lead.source);
+
     // The campaign tags ride along automatically, so no form has to remember to pass them.
     const formData = new FormData();
-    for (const [field, value] of Object.entries({ ...lead, ...getCampaign() })) {
+    for (const [field, value] of Object.entries({ ...lead, agent, ...getCampaign() })) {
         if (value) formData.append(field, value);
     }
 
@@ -66,13 +84,15 @@ export const sendLead = async (lead: Lead) => {
         // Never block the visitor on a failed write — they still get through to WhatsApp.
         console.error('Lead submission failed:', error);
     }
+
+    return agent;
 };
 
 // Send the visitor to the thank-you page. That page — not the click — is where the
 // conversion tag fires, so accidental taps that bounce straight back are not counted.
-export const goToThankYou = (source: string, whatsappMessage: string) => {
+export const goToThankYou = (source: string, whatsappMessage: string, agent: string) => {
     try {
-        sessionStorage.setItem(PENDING_WHATSAPP_KEY, whatsAppUrl(whatsappMessage));
+        sessionStorage.setItem(PENDING_WHATSAPP_KEY, whatsAppUrl(whatsappMessage, agent));
     } catch {
         // Private browsing can block sessionStorage; the thank-you page falls back to a generic message.
     }
@@ -80,15 +100,13 @@ export const goToThankYou = (source: string, whatsappMessage: string) => {
     window.location.href = `/thank-you.html?src=${encodeURIComponent(source)}`;
 };
 
-// Used by the thank-you page only.
+// Used by the thank-you page only. Null when the visitor did not come from a form.
 export const takePendingWhatsAppUrl = () => {
     try {
         const pending = sessionStorage.getItem(PENDING_WHATSAPP_KEY);
         sessionStorage.removeItem(PENDING_WHATSAPP_KEY);
-        if (pending) return pending;
+        return pending;
     } catch {
-        // Fall through to the generic message.
+        return null;
     }
-
-    return whatsAppUrl(DEFAULT_WHATSAPP_MESSAGE);
 };
