@@ -2,7 +2,7 @@
 // Phone / WhatsApp numbers live in siteConfig.ts — this file only decides what we do with them.
 
 import { getCampaign } from './campaign';
-import { ROTATION_ENDPOINT, WHATSAPP_NUMBER } from './siteConfig';
+import { ROTATION_ENDPOINT, WHATSAPP_AGENTS } from './siteConfig';
 
 // Google Apps Script web app that writes each lead to the Google Sheet and emails the sales team.
 const LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyJFQWHxq4_mBzG2gb89-wDJHfRR7nqM22yCh6XsJyX34MFXCBIC0NFTJ89JRuF6DKz4g/exec';
@@ -10,6 +10,7 @@ const LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyJFQWHxq4_mBzG2g
 // The thank-you page reads the visitor's WhatsApp link from here, so their name and phone
 // number never end up in the page URL (which analytics would record).
 const PENDING_WHATSAPP_KEY = 'klemeru:pendingWhatsApp';
+const AGENT_KEY = 'klemeru:agent';
 
 // Shown on the floating WhatsApp button and to anyone who opens the thank-you page directly.
 export const DEFAULT_WHATSAPP_MESSAGE = "Hi, I saw your landing page on Google and I'm interested in Klemeru";
@@ -50,12 +51,25 @@ export type Lead = {
     source: string;
 };
 
-export const whatsAppUrl = (message: string, agent = WHATSAPP_NUMBER) =>
+// Picks one of WHATSAPP_AGENTS for this visitor and keeps it, so they always reach the same person.
+const visitorAgent = () => {
+    try {
+        const saved = sessionStorage.getItem(AGENT_KEY);
+        if (saved && WHATSAPP_AGENTS.includes(saved)) return saved;
+        const agent = WHATSAPP_AGENTS[Math.floor(Math.random() * WHATSAPP_AGENTS.length)];
+        sessionStorage.setItem(AGENT_KEY, agent);
+        return agent;
+    } catch {
+        return WHATSAPP_AGENTS[Math.floor(Math.random() * WHATSAPP_AGENTS.length)];
+    }
+};
+
+export const whatsAppUrl = (message: string, agent = visitorAgent()) =>
     `https://wa.me/${agent}?text=${encodeURIComponent(message)}`;
 
-// Asks the rotation sheet whose turn it is. Falls back to the main number so no lead is ever stuck.
+// Uses the rotation sheet when it is set up; otherwise, or if it does not answer, the visitor's random agent.
 export const nextAgent = async (source: string) => {
-    if (!ROTATION_ENDPOINT) return WHATSAPP_NUMBER;
+    if (!ROTATION_ENDPOINT) return visitorAgent();
     try {
         const response = await fetch(`${ROTATION_ENDPOINT}?source=${encodeURIComponent(source)}`, {
             signal: AbortSignal.timeout(4000),
@@ -65,7 +79,7 @@ export const nextAgent = async (source: string) => {
     } catch (error) {
         console.error('Agent rotation failed:', error);
     }
-    return WHATSAPP_NUMBER;
+    return visitorAgent();
 };
 
 // Returns the agent this lead was given, so the visitor is sent to the same person.

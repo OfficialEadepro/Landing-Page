@@ -1,11 +1,12 @@
 // Change the phone / WhatsApp numbers here — the whole site updates from this file.
 
-// WhatsApp leads take turns between the agents listed in the "Agents" tab of the rotation Google Sheet.
-// Paste that sheet's Apps Script web app URL here. Leave empty to send everyone to WHATSAPP_NUMBER.
-export const ROTATION_ENDPOINT = '';
+// WhatsApp numbers that share the leads. Each visitor gets one at random and keeps it for the visit.
+// Digits only, no "+".
+export const WHATSAPP_AGENTS = ['60165500500', '60123704330'];
 
-// Used when the rotation is off or does not answer in time. Digits only, no "+".
-export const WHATSAPP_NUMBER = '60165500271';
+// Optional: the rotation Google Sheet's web app URL, for strict turns instead of random.
+// Leave empty to use WHATSAPP_AGENTS above.
+export const ROTATION_ENDPOINT = '';
 
 // Footer phone list. display = shown on page, number = dialled on tap (keep the "+").
 export const PHONE_NUMBERS = [
