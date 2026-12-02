@@ -30,7 +30,7 @@ const Hero = () => {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, delay: 0.4 }}
-                        className="text-primary mb-3 font-display font-bold text-xl md:text-3xl drop-shadow-lg"
+                        className="text-[#F5D78E] mb-3 font-display font-bold text-xl md:text-3xl [text-shadow:0_2px_8px_rgba(0,0,0,0.8)]"
                     >
                         Klemeru 5 · Now Launching
                     </motion.h2>
@@ -38,9 +38,9 @@ const Hero = () => {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, delay: 0.5 }}
-                        className="inline-block bg-white/15 backdrop-blur-sm border border-white/30 rounded-full px-5 py-2 mb-6 text-white text-sm md:text-base font-semibold drop-shadow-lg"
+                        className="inline-block bg-black/50 backdrop-blur-sm border border-[#F5D78E]/40 rounded-full px-5 py-2 mb-6 text-white text-sm md:text-base font-semibold drop-shadow-lg"
                     >
-                        Own a new home from <span className="text-primary font-display font-bold text-lg md:text-xl">RM 1,588</span>/month
+                        Own a new home from <span className="text-[#F5D78E] font-display font-bold text-lg md:text-xl">RM 1,588</span>/month
                     </motion.p>
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
